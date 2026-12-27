@@ -58,7 +58,7 @@
     const labels = {type:"Request type",name:"Name",phone:"Phone",email:"Email",town:"Town or ZIP",year:"Vehicle year",make:"Make",model:"Model",service:"Service",contact:"Preferred contact",preference:"Service preference",date:"Preferred date",comments:"Comments"};
     const body = Object.entries(labels).filter(([key]) => data.get(key)).map(([key,label]) => label + ": " + data.get(key)).join("\n");
     const subject = "Precision Headlight & Detail — " + data.get("type");
-    const mail = "mailto:shorboylife910@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    const mail = "mailto:shoreboylife910@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     document.querySelector("#form-status").textContent = "Your email draft is ready. Please send it from your email application. You can also call 757-710-2806.";
     window.location.href = mail;
   });
