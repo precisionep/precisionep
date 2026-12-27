@@ -27,7 +27,7 @@ Git-connected deployments can build changes from main automatically. Configure t
 
 ## Content
 
-To preview the proposed announcement, append `?announcement=preview` to the page URL. The campaign is inactive by default pending owner approval. Edit config/announcements.js to update the campaign, availability and dates. Update the campaign ID when launching a new offer. The live popup respects a seven-day dismissal period.
+To preview the proposed announcement, append `?announcement=preview` to the page URL. The $75 grand-opening campaign is active. Set active to false to disable it. Edit config/announcements.js to update the campaign, availability and dates. Update the campaign ID when launching a new offer. The popup respects a seven-day dismissal period. Availability is maintained manually in the configuration; set remaining to 0 when all offers are claimed.
 
 ## Included
 

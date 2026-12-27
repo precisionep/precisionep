@@ -77,35 +77,23 @@
   let dismissed = 0;
   try { dismissed = Number(localStorage.getItem(key) || 0); } catch {}
   if (!preview && Date.now() - dismissed < 7 * 24 * 60 * 60 * 1000) return;
-  const dialog = document.createElement("dialog");
-  dialog.setAttribute("aria-labelledby","announcement-title");
-  const close = document.createElement("button");
-  close.className = "dialog-close";
-  close.type = "button";
-  close.setAttribute("aria-label","Close announcement");
-  close.textContent = "×";
-  const eyebrow = document.createElement("div");
-  eyebrow.className = "eyebrow";
-  eyebrow.textContent = preview ? "Announcement preview" : "Precision Headlight & Detail";
-  const title = document.createElement("h2");
-  title.id = "announcement-title";
-  title.textContent = campaign.title;
-  const price = document.createElement("div");
-  price.className = "dialog-price";
-  price.textContent = campaign.price;
-  const description = document.createElement("p");
-  description.textContent = campaign.description;
-  const action = document.createElement("a");
-  action.className = "button primary";
-  action.href = "#contact";
-  action.textContent = "Request a quote ↗";
-  dialog.append(close,eyebrow,title,price,description,action);
-  document.body.append(dialog);
-  close.addEventListener("click", () => dialog.close());
-  action.addEventListener("click", () => dialog.close());
+  const dialog = document.querySelector("#announcement-dialog");
+  dialog.querySelector("#announcement-title").textContent = campaign.title;
+  dialog.querySelector("#announcement-price").textContent = campaign.price;
+  dialog.querySelector("#announcement-description").textContent = campaign.description;
+  const regular = dialog.querySelector("#announcement-regular");
+  regular.textContent = campaign.regularPrice ? "Regular " + campaign.regularPrice : "";
+  regular.hidden = !campaign.regularPrice;
+  dialog.querySelector(".promo-close").addEventListener("click", () => dialog.close());
+  dialog.querySelector(".promo-dismiss").addEventListener("click", () => dialog.close());
+  dialog.querySelector("#announcement-action").addEventListener("click", () => {
+    if (!form.elements.comments.value) form.elements.comments.value = "I’m interested in the " + campaign.title + ".";
+    form.elements.type.value = "Quote";
+    updateDate();
+    dialog.close();
+  });
   dialog.addEventListener("close", () => {
     if (!preview) { try { localStorage.setItem(key,String(Date.now())); } catch {} }
-    dialog.remove();
   });
   dialog.showModal();
 })();
