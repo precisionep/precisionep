@@ -1,2 +1,4 @@
-preview-desktop.png
 node_modules/
+dist/
+.vercel/
+preview-desktop.png

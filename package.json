@@ -1,0 +1,14 @@
+{
+  "name": "precision-headlight-detail",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Precision Headlight & Detail storefront",
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "dev": "node preview-server.cjs",
+    "start": "node preview-server.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
